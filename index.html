@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starbene Caffè - Café, Gelato & Panadería Artesanal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-gray: #2c2c2c;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #4a4a4a;
+            --light-gray: #f5f5f5;
+            --lighter-gray: #fafafa;
+            --accent-gold: #c8a96e;
+            --accent-gold-light: #d4b87a;
+            --white: #ffffff;
+            --text-gray: #666666;
+            --border-gray: #e0e0e0;
+            /* Colores verde y rosa mezclados */
+            --mint-green: #7dd3c0;
+            --soft-green: #a8e6cf;
+            --sage-green: #88b04b;
+            --rose-pink: #f4a6b5;
+            --soft-pink: #ffd1dc;
+            --dusty-rose: #d4a5a5;
+            --gradient-primary: linear-gradient(135deg, #7dd3c0 0%, #f4a6b5 100%);
+            --gradient-soft: linear-gradient(135deg, #a8e6cf 0%, #ffd1dc 100%);
+            --gradient-dark: linear-gradient(135deg, #5a9a8a 0%, #c97a8a 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--primary-gray);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 0 5%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-gray);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 22px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 4px 15px rgba(125, 211, 192, 0.4);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-gray);
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-gray);
+            font-weight: 500;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--mint-green);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            border: none;
+            box-shadow: 0 4px 15px rgba(125, 211, 192, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(125, 211, 192, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-gray);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        var(--gradient-primary) border-box;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-gray);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--lighter-gray) 0%, var(--light-gray) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(125, 211, 192, 0.15) 0%, rgba(244, 166, 181, 0.1) 50%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(125, 211, 192, 0.3);
+        }
+
+        .hero-title {
+            font-size: 64px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--dark-gray);
+        }
+
+        .hero-title .accent {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+            transition: transform 0.5s;
+        }
+
+        .hero-image:hover img {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: -20px;
+            right: -30px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 40px;
+            left: -40px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .floating-card .icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(125, 211, 192, 0.3);
+        }
+
+        .floating-card .info h4 {
+            font-size: 14px;
+            color: var(--primary-gray);
+            margin-bottom: 2px;
+        }
+
+        .floating-card .info p {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        /* ===== FEATURES STRIP ===== */
+        .features-strip {
+            background: var(--primary-gray);
+            padding: 40px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features-strip::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--white);
+        }
+
+        .feature-item .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(125, 211, 192, 0.3);
+        }
+
+        .feature-item h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            color: var(--dark-gray);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* ===== MENU CARDS ===== */
+        .menu-section {
+            background: var(--lighter-gray);
+        }
+
+        .menu-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(125, 211, 192, 0.15);
+        }
+
+        .menu-card-image {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .menu-card-content {
+            padding: 28px;
+        }
+
+        .menu-card-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+
+        .menu-card-content p {
+            color: var(--text-gray);
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-size: 20px;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .menu-card-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(125, 211, 192, 0.3);
+        }
+
+        .menu-card-btn:hover {
+            transform: rotate(45deg) scale(1.1);
+            box-shadow: 0 6px 15px rgba(125, 211, 192, 0.4);
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(125, 211, 192, 0.8) 0%, rgba(244, 166, 181, 0.6) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: var(--white);
+            font-size: 18px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews-section {
+            background: var(--primary-gray);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(125, 211, 192, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .reviews-section .section-title {
+            color: var(--white);
+        }
+
+        .reviews-section .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .reviews-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 0 0 3px 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .review-card:hover::before {
+            opacity: 1;
+        }
+
+        .review-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+            border-color: rgba(125, 211, 192, 0.3);
+        }
+
+        .review-stars {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(125, 211, 192, 0.3);
+        }
+
+        .review-author-info h4 {
+            font-size: 16px;
+            margin-bottom: 2px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .review-author-info p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .review-source {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .review-source i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== LOCATION & MAP ===== */
+        .location-section {
+            background: var(--lighter-gray);
+        }
+
+        .location-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .location-info h2 {
+            font-size: 42px;
+            margin-bottom: 24px;
+            color: var(--dark-gray);
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .location-item .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(125, 211, 192, 0.3);
+            flex-shrink: 0;
+        }
+
+        .location-item h4 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: var(--dark-gray);
+        }
+
+        .location-item p {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .hours-grid .day {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .hours-grid .day span:first-child {
+            font-weight: 600;
+            color: var(--primary-gray);
+        }
+
+        .hours-grid .day span:last-child {
+            color: var(--text-gray);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(125, 211, 192, 0.15);
+            height: 500px;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        var(--gradient-primary) border-box;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== APP PROMO (Móvil) ===== */
+        .app-section {
+            background: linear-gradient(135deg, var(--dark-gray) 0%, var(--primary-gray) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(125, 211, 192, 0.15) 0%, rgba(244, 166, 181, 0.1) 50%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .app-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(244, 166, 181, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .app-content h2 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-content p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .app-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .app-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+        }
+
+        .app-feature i {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 20px;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--primary-gray);
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        var(--gradient-primary) border-box;
+        }
+
+        .app-btn:hover {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .app-btn i {
+            font-size: 28px;
+        }
+
+        .app-btn div {
+            text-align: left;
+        }
+
+        .app-btn div small {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .app-btn div strong {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .app-phone {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: var(--white);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+            transform: rotate(-5deg);
+            animation: phoneFloat 4s ease-in-out infinite;
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        var(--gradient-primary) border-box;
+        }
+
+        @keyframes phoneFloat {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            50% { transform: rotate(-5deg) translateY(-15px); }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, var(--lighter-gray) 0%, var(--light-gray) 100%);
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 28px;
+            background: var(--white);
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .phone-content {
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .phone-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 4px;
+        }
+
+        .phone-logo span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .phone-sub {
+            font-size: 10px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .phone-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        var(--gradient-primary) border-box;
+        }
+
+        .phone-card h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+            color: var(--dark-gray);
+        }
+
+        .phone-card p {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .phone-card .price {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .phone-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid var(--border-gray);
+        }
+
+        .phone-nav i {
+            font-size: 20px;
+            color: var(--text-gray);
+        }
+
+        .phone-nav i.active {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 80px 5% 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand .logo-text {
+            color: var(--white);
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .footer-brand .logo-text span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s;
+            border-radius: 50%;
+        }
+
+        .social-links a:hover::before {
+            opacity: 1;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-links a i {
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 24px;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            color: rgba(255,255,255,0.4);
+            font-size: 14px;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .features-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item.large {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+
+            .app-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .app-features {
+                align-items: center;
+            }
+
+            .app-buttons {
+                justify-content: center;
+            }
+
+            .phone-mockup {
+                transform: rotate(0);
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-cta .btn-secondary {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 70px;
+                min-height: auto;
+                padding: 60px 0;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.large {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-dark);
+        }
+
+        /* ===== GRADIENT TEXT UTIL ===== */
+        .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">Starbene <span>Caffè</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#app">App</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="#ubicacion" class="btn-secondary">Encuéntranos</a>
+            <a href="#menu" class="btn-primary">Ver Menú</a>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> 4.4/5 en TripAdvisor · 932 reseñas
+                </div>
+                <h1 class="hero-title">
+                    El auténtico sabor <span class="accent">italiano</span> en San Juan
+                </h1>
+                <p class="hero-subtitle">
+                    Café de especialidad tostado al estilo italiano, gelato artesanal, panadería europea y desayunos que enamoran. Ubicados en The Mall of San Juan.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn-primary">Explorar Menú</a>
+                    <a href="#ubicacion" class="btn-secondary">Cómo Llegar</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Interior de Starbene Caffè">
+                <div class="floating-card card-1">
+                    <div class="icon"><i class="fas fa-coffee"></i></div>
+                    <div class="info">
+                        <h4>Café Premium</h4>
+                        <p>Tostado italiano</p>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="icon"><i class="fas fa-ice-cream"></i></div>
+                    <div class="info">
+                        <h4>Gelato Artesanal</h4>
+                        <p>15 sabores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <div class="features-strip">
+        <div class="features-container">
+            <div class="feature-item">
+                <div class="icon"><i class="fas fa-bread-slice"></i></div>
+                <div>
+                    <h3>Panadería Fresca</h3>
+                    <p>Horneado diariamente</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon"><i class="fas fa-mug-hot"></i></div>
+                <div>
+                    <h3>Café Italiano</h3>
+                    <p>Granos locales tostados</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon"><i class="fas fa-ice-cream"></i></div>
+                <div>
+                    <h3>Gelato Premium</h3>
+                    <p>Auténtico sabor italiano</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="icon"><i class="fas fa-wifi"></i></div>
+                <div>
+                    <h3>WiFi Gratis</h3>
+                    <p>Ideal para trabajar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <section class="section menu-section" id="menu">
+        <div class="section-header">
+            <span class="section-label">Nuestra Carta</span>
+            <h2 class="section-title">Lo más destacado del menú</h2>
+            <p class="section-subtitle">Desayunos al estilo italiano, panini artesanales, pastelería europea y el mejor gelato de Puerto Rico.</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="https://s3-media0.fl.yelpcdn.com/bphoto/10ae2cb3a1d25331ded95ee515fa921094bce04a.jpg" alt="Pastelería Starbene">
+                    <span class="menu-card-badge">Favorito</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Croissant de Crema</h3>
+                    <p>Croissant artesanal relleno de crema pastelera italiana, espolvoreado con azúcar glass. Un clásico de nuestra panadería.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$5.50</span>
+                        <a href="#" class="menu-card-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Desayuno Italiano">
+                    <span class="menu-card-badge">Desayuno</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Desayuno Completo</h3>
+                    <p>Huevos, bacon, pan fresco artesanal y café espresso. El desayuno italiano perfecto para comenzar tu día con energía.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$6.50</span>
+                        <a href="#" class="menu-card-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Gelato Artesanal">
+                    <span class="menu-card-badge">Gelato</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Gelato de Pistacho</h3>
+                    <p>Auténtico gelato italiano elaborado con pistachos de Sicilia. Uno de los 15 sabores disponibles en nuestro mostrador.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$4.50</span>
+                        <a href="#" class="menu-card-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Panini">
+                    <span class="menu-card-badge">Almuerzo</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Panini Caprese</h3>
+                    <p>Pan ciabatta fresco, mozzarella de búfala, tomate maduro, albahaca y aceite de oliva extra virgen. Servido caliente.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$8.50</span>
+                        <a href="#" class="menu-card-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Tiramisú">
+                    <span class="menu-card-badge">Postre</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Tiramisú de Pistacho</h3>
+                    <p>Variante exclusiva de nuestro tiramisú clásico con crema de pistacho. Una delicia que ha conquistado a nuestros clientes.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$6.50</span>
+                        <a href="#" class="menu-card-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-image">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Espresso">
+                    <span class="menu-card-badge">Bebida</span>
+                </div>
+                <div class="menu-card-content">
+                    <h3>Espresso Doppio</h3>
+                    <p>Café espresso doble preparado con granos locales tostados al estilo italiano. Considerado uno de los mejores de San Juan.</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">$3.50</span>
+                        <a href="#" class="menu-card-btn"><i class="fas fa-plus"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="galeria">
+        <div class="section-header">
+            <span class="section-label">Nuestro Espacio</span>
+            <h2 class="section-title">Ambiente único en The Mall of San Juan</h2>
+            <p class="section-subtitle">Descubre nuestro espacio de diseño industrial con asientos interiores y exteriores, perfecto para trabajar o relajarte.</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://s3-media0.fl.yelpcdn.com/bphoto/77bf44f7af6c9392958c235ac488a400430e16ad.jpg" alt="Interior Starbene">
+                <div class="gallery-overlay">
+                    <h4>Interior Industrial Chic</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://s3-media0.fl.yelpcdn.com/bphoto/502514b5d4b10eca5718f85fd768f42994c74689.jpg" alt="Decoración mural">
+                <div class="gallery-overlay">
+                    <h4>Arte Mural</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Grab & Go">
+                <div class="gallery-overlay">
+                    <h4>Starbene Grab & Go</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Mostrador">
+                <div class="gallery-overlay">
+                    <h4>Panadería Artesanal</h4>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/56/82/4e/starbene-caffe.jpg" alt="Gelato">
+                <div class="gallery-overlay">
+                    <h4>Gelato Bar</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews-section" id="opiniones">
+        <div class="section-header">
+            <span class="section-label">Opiniones</span>
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <p class="section-subtitle">Más de 900 reseñas verificadas en TripAdvisor, Yelp y Google. Puntuación media: 4.4/5 estrellas.</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"¡Increíble! Todo está deliciosamente loco, todo. El espresso es de primera categoría, uno de los mejores que he probado en mi vida. El ambiente es perfecto para trabajar."</p>
+                <div class="review-author">
+                    <div class="review-avatar">K</div>
+                    <div class="review-author-info">
+                        <h4>Kirill K.</h4>
+                        <p>Cliente verificado</p>
+                    </div>
+                </div>
+                <div class="review-source">
+                    <i class="fas fa-map-marker-alt"></i> TripAdvisor
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Disfruté mi chai latte, tiramisú de pistacho y empanada de champiñones. Este café está en el tercer piso del mall y tiene mucho espacio para comer. ¡El gelato se veía divino!"</p>
+                <div class="review-author">
+                    <div class="review-avatar">C</div>
+                    <div class="review-author-info">
+                        <h4>Camille H.</h4>
+                        <p>Cliente verificado</p>
+                    </div>
+                </div>
+                <div class="review-source">
+                    <i class="fas fa-map-marker-alt"></i> TripAdvisor
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">"Starbene vende uno de los mejores cafés de San Juan. Los gelatos también son muy buenos. El ambiente es acogedor con asientos interiores y exteriores. Ideal para desayunar."</p>
+                <div class="review-author">
+                    <div class="review-avatar">M</div>
+                    <div class="review-author-info">
+                        <h4>Max D.</h4>
+                        <p>Cliente verificado</p>
+                    </div>
+                </div>
+                <div class="review-source">
+                    <i class="fas fa-map-marker-alt"></i> TripAdvisor
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section class="section location-section" id="ubicacion">
+        <div class="location-container">
+            <div class="location-info">
+                <span class="section-label">Encuéntranos</span>
+                <h2>Visítanos en The Mall of San Juan</h2>
+                <div class="location-details">
+                    <div class="location-item">
+                        <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>4008 The Mall of San Juan Blvd #1000<br>San Juan, 00924, Puerto Rico</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+1 (787) 462-7115</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Horario</h4>
+                            <div class="hours-grid">
+                                <div class="day"><span>Lunes - Jueves</span><span>8:30 AM - 9:00 PM</span></div>
+                                <div class="day"><span>Viernes - Sábado</span><span>8:30 AM - 10:00 PM</span></div>
+                                <div class="day"><span>Domingo</span><span>9:30 AM - 9:00 PM</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://maps.google.com/?q=4008+The+Mall+of+San+Juan+Blvd+1000+San+Juan+00924+Puerto+Rico" target="_blank" class="btn-primary">
+                    <i class="fas fa-location-arrow"></i> Abrir en Google Maps
+                </a>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3785.424!2d-66.018!3d18.433!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c0367c0a5c0a5c0%3A0x0!2s4008+The+Mall+of+San+Juan+Blvd+%231000%2C+San+Juan%2C+00924%2C+Puerto+Rico!5e0!3m2!1ses!2sus!4v1700000000000!5m2!1ses!2sus" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- APP PROMO -->
+    <section class="section app-section" id="app">
+        <div class="app-container">
+            <div class="app-content">
+                <span class="section-label">Descarga la App</span>
+                <h2>Starbene <span>Caffè</span> en tu bolsillo</h2>
+                <p>Pide para llevar, acumula puntos con cada compra, recibe ofertas exclusivas y reserva tu mesa favorita desde tu móvil.</p>
+                <div class="app-features">
+                    <div class="app-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Pedidos para llevar sin filas</span>
+                    </div>
+                    <div class="app-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Programa de fidelidad con puntos</span>
+                    </div>
+                    <div class="app-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Ofertas exclusivas solo para app</span>
+                    </div>
+                    <div class="app-feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Reserva de mesas en tiempo real</span>
+                    </div>
+                </div>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-apple"></i>
+                        <div>
+                            <small>Descargar en</small>
+                            <strong>App Store</strong>
+                        </div>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <i class="fab fa-google-play"></i>
+                        <div>
+                            <small>Descargar en</small>
+                            <strong>Google Play</strong>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="app-phone">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="phone-content">
+                            <div class="phone-logo">Starbene <span>Caffè</span></div>
+                            <div class="phone-sub">Bienvenido de vuelta</div>
+                            <div class="phone-card">
+                                <h4>Croissant de Crema</h4>
+                                <p>Panadería fresca</p>
+                                <div class="price">$5.50</div>
+                            </div>
+                            <div class="phone-card">
+                                <h4>Espresso Doppio</h4>
+                                <p>Café italiano</p>
+                                <div class="price">$3.50</div>
+                            </div>
+                            <div class="phone-card">
+                                <h4>Gelato Pistacho</h4>
+                                <p>Postre artesanal</p>
+                                <div class="price">$4.50</div>
+                            </div>
+                        </div>
+                        <div class="phone-nav">
+                            <i class="fas fa-home active"></i>
+                            <i class="fas fa-search"></i>
+                            <i class="fas fa-shopping-bag"></i>
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-text">Starbene <span>Caffè</span></div>
+                <p>Auténtico café italiano, gelato artesanal y panadería europea en el corazón de San Juan, Puerto Rico. Un espacio diseñado para disfrutar cada momento.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-yelp"></i></a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Menú</h4>
+                <ul>
+                    <li><a href="#">Desayunos</a></li>
+                    <li><a href="#">Panini</a></li>
+                    <li><a href="#">Pastelería</a></li>
+                    <li><a href="#">Gelato</a></li>
+                    <li><a href="#">Bebidas</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Starbene</h4>
+                <ul>
+                    <li><a href="#">Sobre Nosotros</a></li>
+                    <li><a href="#">Nuestra Historia</a></li>
+                    <li><a href="#">Trabaja con Nosotros</a></li>
+                    <li><a href="#">Franquicias</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Ayuda</h4>
+                <ul>
+                    <li><a href="#">Preguntas Frecuentes</a></li>
+                    <li><a href="#">Política de Privacidad</a></li>
+                    <li><a href="#">Términos de Uso</a></li>
+                    <li><a href="#">Accesibilidad</a></li>
+                    <li><a href="#">App Móvil</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Starbene Caffè. Todos los derechos reservados.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Uso</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-card, .review-card, .gallery-item, .section-header').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '70px';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'white';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '20px';
+            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        }
+    </script>
+</body>
+</html>
